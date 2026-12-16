@@ -257,11 +257,20 @@
   ></script>
   <script>
     const map = L.map("map").setView([39.5, -98.35], 4);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    const osmHot = L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      subdomains: "abcd",
-      attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
-    }).addTo(map);
+      subdomains: "abc",
+      attribution: "&copy; OpenStreetMap contributors, Tiles style by Humanitarian OpenStreetMap Team",
+    });
+    const esriStreet = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      {
+        maxZoom: 19,
+        attribution: "Tiles &copy; Esri",
+      }
+    );
+    osmHot.addTo(map);
+    L.control.layers({ "OpenStreetMap": osmHot, "Esri Street": esriStreet }).addTo(map);
 
     let routeLayer = L.layerGroup().addTo(map);
 
