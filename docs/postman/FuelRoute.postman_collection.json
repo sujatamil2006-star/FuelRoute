@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "FuelRoute – Intelligent Fuel Stop Optimization API",
+    "_postman_id": "a6f2e21c-8410-4b3a-8b9f-fuelroute0001",
+    "description": "Postman collection for testing and demonstrating FuelRoute API endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/health/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "health", ""]
+        }
+      }
+    },
+    {
+      "name": "2. List Fuel Stations (Filtered & Sorted)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/stations/?state=TX&geocoding_status=matched&ordering=retail_price&page_size=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "stations", ""],
+          "query": [
+            { "key": "state", "value": "TX" },
+            { "key": "geocoding_status", "value": "matched" },
+            { "key": "ordering", "value": "retail_price" },
+            { "key": "page_size", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Optimize Route (Short Direct Route: Dallas to Houston)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start_location\": \"Dallas, TX\",\n  \"finish_location\": \"Houston, TX\",\n  \"vehicle\": {\n    \"mpg\": 10,\n    \"tank_capacity_gallons\": 50,\n    \"initial_fuel_gallons\": 50,\n    \"safety_reserve_gallons\": 3\n  },\n  \"route_corridor_miles\": 10\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/routes/optimize/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "routes", "optimize", ""]
+        }
+      }
+    },
+    {
+      "name": "4. Optimize Multi-Stop Route (Dallas, TX to Chicago, IL)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start_location\": \"Dallas, TX\",\n  \"finish_location\": \"Chicago, IL\",\n  \"vehicle\": {\n    \"mpg\": 10,\n    \"tank_capacity_gallons\": 50,\n    \"initial_fuel_gallons\": 50,\n    \"safety_reserve_gallons\": 2\n  },\n  \"route_corridor_miles\": 10\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/routes/optimize/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "routes", "optimize", ""]
+        }
+      }
+    },
+    {
+      "name": "5. Invalid Location (Non-USA: Toronto, ON)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start_location\": \"Toronto, ON\",\n  \"finish_location\": \"Houston, TX\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/routes/optimize/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "routes", "optimize", ""]
+        }
+      }
+    },
+    {
+      "name": "6. Invalid Vehicle Configuration (Initial Fuel > Tank)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start_location\": \"Dallas, TX\",\n  \"finish_location\": \"Houston, TX\",\n  \"vehicle\": {\n    \"mpg\": 10,\n    \"tank_capacity_gallons\": 40,\n    \"initial_fuel_gallons\": 50\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/routes/optimize/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "routes", "optimize", ""]
+        }
+      }
+    },
+    {
+      "name": "7. Infeasible Route / Narrow Corridor Scenario",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start_location\": \"Dallas, TX\",\n  \"finish_location\": \"Los Angeles, CA\",\n  \"vehicle\": {\n    \"mpg\": 10,\n    \"tank_capacity_gallons\": 15,\n    \"initial_fuel_gallons\": 15,\n    \"safety_reserve_gallons\": 1\n  },\n  \"route_corridor_miles\": 1\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/routes/optimize/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "routes", "optimize", ""]
+        }
+      }
+    }
+  ]
+}
