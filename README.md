@@ -150,7 +150,8 @@ Writes `data/processed/geocoding_report.json`. Only `matched` stations with veri
 python manage.py runserver
 ```
 
-Swagger UI is available at `http://127.0.0.1:8000/api/docs/`.
+- **OpenStreetMap Leaflet UI:** `http://127.0.0.1:8000/`
+- **Swagger UI:** `http://127.0.0.1:8000/api/docs/`
 
 ---
 
@@ -158,6 +159,7 @@ Swagger UI is available at `http://127.0.0.1:8000/api/docs/`.
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
+| `GET` | `/` | Interactive OpenStreetMap + Leaflet route & fuel-stop visualizer |
 | `POST` | `/api/v1/routes/optimize/` | Calculate route and optimal fuel stops |
 | `GET` | `/api/v1/stations/` | Paginated, filterable US fuel stations |
 | `GET` | `/api/v1/stations/{id}/` | Retrieve single fuel station details |

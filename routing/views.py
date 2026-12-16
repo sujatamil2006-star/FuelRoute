@@ -7,6 +7,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.db import connection, transaction
 from django.db.models import Q
+from django.views.generic import TemplateView
 from drf_spectacular.utils import OpenApiExample, OpenApiParameter, extend_schema
 from rest_framework import status, viewsets
 from rest_framework.pagination import PageNumberPagination
@@ -32,6 +33,12 @@ class StationPagination(PageNumberPagination):
     page_size = 25
     page_size_query_param = "page_size"
     max_page_size = 100
+
+
+class MapPlannerView(TemplateView):
+    """Lightweight OpenStreetMap + Leaflet route and fuel-stop visualizer."""
+
+    template_name = "routing/map.html"
 
 
 class HealthCheckView(APIView):

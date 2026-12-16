@@ -92,6 +92,10 @@ def _mock_700mi_route() -> NormalizedRoute:
 
 @pytest.mark.django_db
 def test_health_and_swagger_endpoints(api_client: APIClient, corridor_stations):
+    map_resp = api_client.get(reverse("map-ui"))
+    assert map_resp.status_code == 200
+    assert b"L.geoJSON" in map_resp.content
+
     resp = api_client.get(reverse("health"))
     assert resp.status_code == 200
     data = resp.json()
